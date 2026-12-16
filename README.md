@@ -48,6 +48,8 @@ python meta_preview.py
 python selector_cards.py
 ```
 
+Результат (`result.png`) — сетка карточек на прозрачном фоне, без текста и логотипа.
+
 ## Структура
 
 | Файл / папка | Назначение |
@@ -55,7 +57,7 @@ python selector_cards.py
 | `meta_preview.py` | Сборка итоговой карточки |
 | `selector_cards.py` | Сетка постеров, перспектива, маска прозрачности |
 | `sources/` | Шрифты, лого (`logo.svg`), пример превью |
-| `dev_posters/` | Локальные постеры для `poster_source="local"` |
+| `dev_posters/` | Локальные постеры для `poster_source="local"` — топ-50 по популярности с Shikimori, `posters.json` — манифест (id, название, оценка, файл) |
 | `opacity_mask.png` | Градиент прозрачности для сетки постеров |
 
 ### `sources/`

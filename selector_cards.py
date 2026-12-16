@@ -28,7 +28,7 @@ REFERENCE_CAMERA_DISTANCE = 1800.0
 PERSPECTIVE_DISTANCE_SCALE = 1.35  # higher = camera further away, less fisheye
 OUTPUT_MARGIN = -0.5  # lower = closer zoom, perspective angles stay the same
 CARD_GAP = 12
-BORDER_WIDTH = 2
+BORDER_WIDTH = 0
 BORDER_COLOR = (210, 210, 210)
 CORNER_RADIUS = 12
 POSTER_MIN_CHEBYSHEV_DISTANCE = 2  # same poster not within N cells (Chebyshev)
@@ -266,13 +266,14 @@ def create_poster_card(
 
     card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
 
-    border_layer = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
-    ImageDraw.Draw(border_layer).rounded_rectangle(
-        (0, 0, card_w - 1, card_h - 1),
-        radius=corner_radius,
-        fill=(*border_color, 255),
-    )
-    card = Image.alpha_composite(card, border_layer)
+    if border_width > 0:
+        border_layer = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+        ImageDraw.Draw(border_layer).rounded_rectangle(
+            (0, 0, card_w - 1, card_h - 1),
+            radius=corner_radius,
+            fill=(*border_color, 255),
+        )
+        card = Image.alpha_composite(card, border_layer)
 
     poster_rgba = poster_img.convert("RGBA")
     inner_radius = max(0, corner_radius - border_width)
